@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Glossario</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:light dark;--bg:#f3f6f8;--card:#fff;--ink:#17263a;--soft:#5b6b7f;--line:#d5dde6;--red:#b42b3a}
+@media(prefers-color-scheme:dark){:root{--bg:#121a24;--card:#1a2432;--ink:#e8eef5;--soft:#9fb0c3;--line:#2d3b4d;--red:#ff8a94}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Iowan Old Style","Palatino Linotype",Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:760px;margin:auto;padding:20px}
+h1{font-size:2.2rem;margin:0}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+button{cursor:pointer}.primo{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--red)}
+.barra{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.barra input{flex:1 1 200px}
+#stato{color:var(--soft);margin:0}
+article{border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}
+h2{font-size:1.45rem;margin:0;display:inline;margin-right:10px}
+.tipo{color:var(--red);font-style:italic}
+article p{margin:4px 0}.nota{color:var(--soft);font-size:.92rem}
+dialog{width:min(560px,94vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px}
+dialog label{display:block;margin-bottom:8px}dialog input,dialog select,dialog textarea{display:block;width:100%}
+</style></head><body><main>
+<h1>Glossario</h1>
+<p id="stato" role="status"></p>
+<div class="barra">
+<button class="primo" id="nuova">Aggiungi parola</button>
+<button id="apri" hidden>Apri file</button><button id="salva" hidden>Salva su file</button>
+<button id="importa">Importa</button><button id="esporta">Esporta</button>
+<input type="file" id="file" accept=".json,application/json" hidden>
+</div>
+<div class="barra">
+<input id="cerca" type="search" placeholder="Cerca una parola, un significato, un libro" aria-label="Cerca">
+<select id="fCat" aria-label="Categoria"></select><select id="fFun" aria-label="Funzione"></select>
+</div>
+<div id="lista"></div>
+</main>
+<dialog id="dlg"><form method="dialog" id="form">
+<label>Parola (forma base)<input name="parola" required></label>
+<label>Categoria grammaticale<select name="categoria"></select></label>
+<label>Funzione nella frase<select name="funzione"></select></label>
+<label>Significato, a parole tue<textarea name="significato" rows="2"></textarea></label>
+<label>Frase dal libro<textarea name="frase" rows="2"></textarea></label>
+<label>Libro<input name="libro"></label><label>Pagina<input name="pagina" inputmode="numeric"></label>
+<label>Sinonimi<input name="sinonimi"></label><label>Contrari<input name="contrari"></label>
+<div class="barra"><button class="primo" value="ok">Salva parola</button><button value="no" formnovalidate>Annulla</button><button type="button" id="elimina">Elimina</button></div>
+</form></dialog>
+<script src="app.js"></script></body></html>
